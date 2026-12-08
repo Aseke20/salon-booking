@@ -39,3 +39,36 @@ class Appointment(models.Model):
         return f"{self.client_name} — {self.date} {self.time}"
     def __str__(self):
         return f"{self.client_name} — {self.date} {self.time}"
+
+class Review(models.Model):
+    RATING_CHOICES = [(i, "★" * i) for i in range(1, 6)]
+
+    name = models.CharField(max_length=100)
+    rating = models.PositiveSmallIntegerField(choices=RATING_CHOICES, default=5)
+    text = models.TextField(max_length=1000)
+    is_approved = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.name} — {self.rating}★"
+
+class Hairstyle(models.Model):
+    CATEGORY_CHOICES = [
+        ("women", "Женские"),
+        ("men", "Мужские"),
+        ("kids", "Детские"),
+        ("coloring", "Окрашивание"),
+    ]
+
+    title = models.CharField(max_length=100)
+    category = models.CharField(max_length=20, choices=CATEGORY_CHOICES)
+    photo = models.ImageField(upload_to="hairstyles/")
+    service = models.ForeignKey(Service, on_delete=models.CASCADE)
+    description = models.TextField(blank=True)
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title

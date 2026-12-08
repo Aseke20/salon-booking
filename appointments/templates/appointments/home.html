@@ -1,0 +1,41 @@
+{% extends "appointments/base.html" %}
+
+{% block title %}Сұлулық салоны — каталог причёсок{% endblock %}
+{% block main_class %}wide{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Сұлулық салоны</h1>
+    <p class="subtitle">Шаш қию, сәндеу және бояу. Каталогтан өзіңізге ұнайтын образды таңдап, небәрі бір минутта онлайн жазылыңыз.</p>
+    <p class="subtitle">Стрижки, укладки и окрашивание. Выберите образ в каталоге и запишитесь онлайн за минуту.</p>
+    <div class="info">
+      <span>📍 Алматы, адрес салона</span>
+      <span>🕘 Ежедневно 9:00–21:00</span>
+      <span>📞 +7 747 865 11 97</span>
+    </div>
+    <a href="{% url 'book' %}" class="btn">Жазылу</a>
+  </section>
+
+  <div class="chips">
+    <a href="?" class="chip {% if not current %}active{% endif %}">Все</a>
+    {% for value, label in categories %}
+      <a href="?category={{ value }}" class="chip {% if current == value %}active{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="grid">
+    {% for h in hairstyles %}
+      <div class="catalog-card">
+        <img src="{{ h.photo.url }}" alt="{{ h.title }}">
+        <div class="catalog-body">
+          <h3>{{ h.title }}</h3>
+          {% if h.description %}<p class="muted">{{ h.description|truncatewords:12 }}</p>{% endif %}
+          <p class="price">{{ h.service.price }} ₸ · {{ h.service.duration_minutes }} мин</p>
+          <a href="{% url 'book' %}?service={{ h.service.id }}" class="btn">Записаться</a>
+        </div>
+      </div>
+    {% empty %}
+      <p class="subtitle">В этой категории пока нет работ.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

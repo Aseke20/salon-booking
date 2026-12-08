@@ -1,12 +1,26 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head><meta charset="utf-8"><title>Онлайн-запись</title></head>
-<body>
+{% extends "appointments/base.html" %}
+
+{% block title %}Онлайн-запись{% endblock %}
+
+{% block content %}
   <h1>Онлайн-запись</h1>
-  <form method="post">
+  <p class="subtitle">Выберите услугу, мастера и удобное время</p>
+
+  {% for error in form.non_field_errors %}
+    <div class="alert">{{ error }}</div>
+  {% endfor %}
+
+  <form method="post" class="card">
     {% csrf_token %}
-    {{ form.as_p }}
+    {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}
+          <small class="error">{{ error }}</small>
+        {% endfor %}
+      </div>
+    {% endfor %}
     <button type="submit">Записаться</button>
   </form>
-</body>
-</html>
+{% endblock %}

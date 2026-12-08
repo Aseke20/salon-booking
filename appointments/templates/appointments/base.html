@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Сұлулық салоны{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'appointments/style.css' %}">
+</head>
+<body>
+    <header class="header">
+    <a href="/" class="logo">Сұлулық салоны </a>
+        <nav class="nav">
+      <a href="{% url 'home' %}">Каталог</a>
+      <a href="{% url 'book' %}">Запись</a>
+    </nav>
+  </header>
+    <main class="container {% block main_class %}{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">© 2026 Сұлулық салоны</footer>
+</body>
+</html>
