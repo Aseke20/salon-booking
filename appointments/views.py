@@ -3,9 +3,7 @@ from .forms import AppointmentForm
 from django.contrib import messages
 from django.shortcuts import render, redirect
 from .forms import AppointmentForm, ReviewForm
-from .models import Review
-from .models import Hairstyle
-
+from .models import Review, Hairstyle, Master
 
 def book(request):
     if request.method == "POST":
@@ -45,3 +43,7 @@ def home(request):
         "categories": Hairstyle.CATEGORY_CHOICES,
         "current": current,
     })
+
+def master(request):
+    masters = Master.objects.all()
+    return render(request, "appointments/master.html", {"masters": masters})

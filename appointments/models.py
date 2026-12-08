@@ -13,6 +13,9 @@ class Service(models.Model):
 class Master(models.Model):
     name = models.CharField(max_length=100)
     services = models.ManyToManyField(Service)
+    phone = models.CharField(max_length=20)
+    description = models.TextField(blank=True)
+    photo = models.ImageField(upload_to="mastera/",blank=True)
 
     def __str__(self):
         return self.name

@@ -9,5 +9,6 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("book/", views.book, name="book"),
     path("success/", views.success, name="success"),
+    path("masters/", views.master, name="master"),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

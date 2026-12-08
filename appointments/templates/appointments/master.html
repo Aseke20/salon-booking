@@ -1,0 +1,28 @@
+{% extends "appointments/base.html" %}
+
+{% block title %}Сұлулық салоны — мастерлері{% endblock %}
+{% block main_class %}wide{% endblock %}
+{% block content %}.
+
+<section class="hero">
+    <h1>Сұлулық салонының мастерлері</h1>
+</section>
+
+<div class="grid">
+    {% for m in masters %}
+    <div class="catalog-card"> 
+        {% if m.photo %}
+         <img src="{{ m.photo.url }}" alt="{{ m.description }}">
+        {% endif %}
+        <div class="catalog-body">
+            <h3> {{ m.name}}</h3>
+            <h4> {{ m.phone}}</h4>
+            <h2> {{ m.description}} </h2>
+
+        </div>
+    </div>
+    {% empty %}
+    {% endfor %}
+</div>
+
+{% endblock %}
